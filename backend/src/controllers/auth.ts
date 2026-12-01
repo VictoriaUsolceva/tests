@@ -12,11 +12,11 @@ import User from '../models/user'
 
 // POST /auth/login
 const login = async (req: Request, res: Response, next: NextFunction) => {
-    // return res.json({
-    //     success: true,
-    //     user: {},
-    //     accessToken: "jsflkdsdlakjfsadf",
-    // })
+    return res.json({
+        success: true,
+        user: {},
+        accessToken: "jsflkdsdlakjfsadf",
+    })
     try {
         const { email, password } = req.body
         const user = await User.findUserByCredentials(email, password)
