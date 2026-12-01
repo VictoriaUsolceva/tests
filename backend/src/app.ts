@@ -39,7 +39,7 @@ app.get('/auth/csrf-token', (req, res) => {
     res.json({ csrfToken })
 })
 
-app.use(doubleCsrfProtection)
+// app.use(doubleCsrfProtection)
 
 app.use(serveStatic(path.join(__dirname, 'public')))
 
