@@ -19,7 +19,7 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
     // })
     try {
         const { email, password } = req.body
-        const user = User.findOne({ email })
+        const user = await User.findOne({ email })
         // const user = await User.findUserByCredentials(email, password)
         // const accessToken = user.generateAccessToken()
         // const refreshToken = await user.generateRefreshToken()
