@@ -7,7 +7,7 @@ import md5 from 'md5'
 
 import { ACCESS_TOKEN, REFRESH_TOKEN } from '../config'
 import UnauthorizedError from '../errors/unauthorized-error'
-import BadRequestError from 'errors/bad-request-error'
+import BadRequestError from '../errors/bad-request-error'
 
 export enum Role {
     Customer = 'customer',
