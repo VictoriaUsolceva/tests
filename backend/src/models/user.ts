@@ -7,6 +7,7 @@ import md5 from 'md5'
 
 import { ACCESS_TOKEN, REFRESH_TOKEN } from '../config'
 import UnauthorizedError from '../errors/unauthorized-error'
+import BadRequestError from 'errors/bad-request-error'
 
 export enum Role {
     Customer = 'customer',
@@ -181,8 +182,9 @@ userSchema.statics.findUserByCredentials = async function findByCredentials(
     email: string,
     password: string
 ) {
-    const user = await this.findOne({ email }).select('+password')
-    // .orFail(() => new UnauthorizedError('Неправильные почта или пароль'))
+    const user = await this.findOne({ email })
+        .select('+password')
+        .orFail(() => new BadRequestError('Неправильные почта или пароль'))
     // const passwdMatch = md5(password) === user.password
     // if (!passwdMatch) {
     //     return Promise.reject(
