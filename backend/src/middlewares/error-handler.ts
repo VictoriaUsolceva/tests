@@ -6,8 +6,8 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
         statusCode === 500 ? 'На сервере произошла ошибка' : err.message
     console.log(err)
 
-    res.statusMessage = message;
-    res.status(statusCode);
+    res.statusMessage = message
+    res.status(statusCode).send({ message })
     // res.status(statusCode).send({ message })
 
     next()
