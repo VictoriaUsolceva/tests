@@ -19,18 +19,25 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
     // })
     try {
         const { email, password } = req.body
-        const user = await User.findUserByCredentials(email, password)
-        const accessToken = user.generateAccessToken()
-        const refreshToken = await user.generateRefreshToken()
-        res.cookie(
-            REFRESH_TOKEN.cookie.name,
-            refreshToken,
-            REFRESH_TOKEN.cookie.options
-        )
+        const user = User.findOne({ email })
+        // const user = await User.findUserByCredentials(email, password)
+        // const accessToken = user.generateAccessToken()
+        // const refreshToken = await user.generateRefreshToken()
+        // res.cookie(
+        //     REFRESH_TOKEN.cookie.name,
+        //     refreshToken,
+        //     REFRESH_TOKEN.cookie.options
+        // )
+        if (!user) {
+            const notFoundError: any = new Error('Пользователь не найден')
+            notFoundError.status = 404
+            return next(notFoundError) // Передаем ошибку в middleware
+        }
+
         return res.json({
             success: true,
-            user,
-            accessToken,
+            user: {},
+            accessToken: '',
         })
     } catch (err) {
         return next(err)
