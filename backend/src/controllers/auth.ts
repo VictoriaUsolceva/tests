@@ -28,8 +28,7 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
             accessToken,
         })
     } catch (err) {
-        res.statusMessage = 'неправильно ничего' + req.body + err
-        return res.status(500)
+        return next(err)
     }
 }
 
