@@ -12,11 +12,6 @@ import User from '../models/user'
 
 // POST /auth/login
 const login = async (req: Request, res: Response, next: NextFunction) => {
-    return res.json({
-        success: true,
-        user: {},
-        accessToken: "jsflkdsdlakjfsadf",
-    })
     try {
         const { email, password } = req.body
         const user = await User.findUserByCredentials(email, password)
@@ -33,7 +28,8 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
             accessToken,
         })
     } catch (err) {
-        return next(err)
+        res.statusMessage = 'неправильно ничего' + req.body + err
+        return res.status(500)
     }
 }
 
