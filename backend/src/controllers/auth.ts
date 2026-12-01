@@ -12,9 +12,14 @@ import User from '../models/user'
 
 // POST /auth/login
 const login = async (req: Request, res: Response, next: NextFunction) => {
+    return res.json({
+        success: true,
+        user: {},
+        accessToken: 'sdjlksfdjkf',
+    })
     try {
         const { email, password } = req.body
-        const user = await User.findOne({email})
+        // const user = await User.findOne({email})
         // const accessToken = user.generateAccessToken()
         // const refreshToken = await user.generateRefreshToken()
         // res.cookie(
@@ -24,8 +29,8 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
         // )
         return res.json({
             success: true,
-            user,
-            accessToken: "sdjlksfdjkf",
+            user: {},
+            accessToken: 'sdjlksfdjkf',
         })
     } catch (err) {
         return next(err)
