@@ -20,28 +20,56 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { email, password } = req.body
         const user = await User.findOne({ email })
-        // const user = await User.findUserByCredentials(email, password)
-        // const accessToken = user.generateAccessToken()
-        // const refreshToken = await user.generateRefreshToken()
-        // res.cookie(
-        //     REFRESH_TOKEN.cookie.name,
-        //     refreshToken,
-        //     REFRESH_TOKEN.cookie.options
-        // )
-        if (!user) {
-            const notFoundError: any = new Error('Пользователь не найден')
-            notFoundError.status = 404
-            return next(notFoundError) // Передаем ошибку в middleware
-        }
-
-        return res.json({
-            success: true,
-            user: {},
-            accessToken: '',
-        })
-    } catch (err) {
+    } catch (error) {
+        const err: any = new Error()
+        err.statusCode = 404
         return next(err)
     }
+
+    try {
+        const { email, password } = req.body
+        const user = await User.findOne({ email }).select('+password')
+    } catch (error) {
+        const err: any = new Error()
+        err.statusCode = 409
+        return next(err)
+    }
+
+    return res.json({
+        success: true,
+        user: {},
+        accessToken: '',
+    })
+
+    // try {
+    //     const { email, password } = req.body
+    //     const user = await User.findOne({ email })
+    //     // const user = await User.findUserByCredentials(email, password)
+    //     // const accessToken = user.generateAccessToken()
+    //     // const refreshToken = await user.generateRefreshToken()
+    //     // res.cookie(
+    //     //     REFRESH_TOKEN.cookie.name,
+    //     //     refreshToken,
+    //     //     REFRESH_TOKEN.cookie.options
+    //     // )
+    //     if (!user) {
+    //         const notFoundError: any = new Error('Пользователь не найден')
+    //         notFoundError.status = 404
+    //         return next(notFoundError) // Передаем ошибку в middleware
+    //     }
+
+    //     const userWithPassword = await User.findOne({ email }).select(
+    //         '+password'
+    //     )
+
+    //     return res.json({
+    //         success: true,
+    //         user: {},
+    //         accessToken: '',
+    //     })
+    // } catch (err) {
+    //     return next(err)
+    // }
 }
 
 // POST /auth/register
